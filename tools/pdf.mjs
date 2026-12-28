@@ -13,7 +13,12 @@ const want = process.argv[4] ? Number(process.argv[4]) : null;
 const port = 9334;
 const prof = mkdtempSync(join(tmpdir(), "tpg-pdf-"));
 const chrome = spawn("google-chrome-stable", ["--headless=new", "--disable-gpu", `--remote-debugging-port=${port}`,
-  `--user-data-dir=${prof}`, "about:blank"], { stdio: "ignore" });
+  `--user-data-dir=${prof}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+let chromeLog = "", chromeGone = null;
+chrome.stderr.on("data", (d) => { chromeLog = (chromeLog + d).slice(-4000); });
+chrome.on("error", (e) => { chromeGone = e.message; });
+chrome.on("exit", (c, sig) => { chromeGone ??= `exited early (${sig || c})`; });
+const START_MS = 90_000; // a first start on a cold CI runner can take far longer than on a desktop
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws, id = 0;
 const pending = new Map();
@@ -21,7 +26,8 @@ const send = (method, params = {}) => new Promise((r) => { const i = ++id; pendi
 
 let code = 0;
 try {
-  for (let i = 0; i < 50 && !ws; i++) {
+  const t0 = Date.now();
+  while (!ws && !chromeGone && Date.now() - t0 < START_MS) {
     try {
       const page = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((x) => x.type === "page");
       ws = new WebSocket(page.webSocketDebuggerUrl);
@@ -29,7 +35,7 @@ try {
       ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } });
     } catch { ws = undefined; await sleep(200); }
   }
-  if (!ws) throw new Error("chrome did not start");
+  if (!ws) throw new Error(`chrome did not start: ${chromeGone || `no page after ${START_MS / 1000} s`}\n${chromeLog}`);
   await send("Page.enable");
   await send("Page.navigate", { url: pathToFileURL(src).href });
   await sleep(1500);
@@ -44,5 +50,5 @@ try {
 } catch (err) { console.error(err); code = 1; }
 chrome.kill();
 await sleep(300);
-rmSync(prof, { recursive: true, force: true });
+rmSync(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 process.exit(code);
