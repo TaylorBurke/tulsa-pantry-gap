@@ -89,8 +89,8 @@
   "ok": true,
   "pairs": 300,
   "brute_beats_model_by_3min_plus": 0,
-  "same_reachable_verdict": 1.0,
-  "model_reaches_but_one_bus_cannot": 0,
+  "same_reachable_verdict": 0.993,
+  "model_reaches_but_one_bus_cannot": 2,
   "one_bus_reaches_but_model_cannot": 0
  },
  "suspicious_hours": [

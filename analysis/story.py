@@ -119,7 +119,7 @@ def build():
     # Week grid: for each day and hour, county general pantries holding a regular
     # session that overlaps the hour (any week, and every week), and buses on the
     # road (trips running during the hour) for that service day.
-    from transit import load as load_gtfs
+    from transit import current_calendar, feed_date, load as load_gtfs
     sess = pd.read_csv(DERIVED / "pantry_sessions.csv")
     sess = sess[(sess["class"] == "general") & sess.location_id.isin(set(pc.location_id))]
     _, st_, cal_, _ = load_gtfs()
@@ -153,7 +153,7 @@ def build():
     zg = zipfile.ZipFile(RAW / "gtfs" / "mtta_gtfs.zip")
     gstops = pd.read_csv(io.BytesIO(zg.read("stops.txt")), dtype=str).set_index("stop_id")
     gtrips = pd.read_csv(io.BytesIO(zg.read("trips.txt")), dtype=str)
-    gcal = pd.read_csv(io.BytesIO(zg.read("calendar.txt")), dtype=str)
+    gcal = current_calendar(pd.read_csv(io.BytesIO(zg.read("calendar.txt")), dtype=str), feed_date())
     sunday_routes = sorted(gtrips[gtrips.service_id.isin(gcal[gcal.sunday == "1"].service_id)].route_id.unique())
     photos = {}
     for key, stop_id in {"aero-stop-8005": "8005", "aero-peoria-11th": "7015"}.items():
@@ -252,6 +252,8 @@ def build():
     z = zipfile.ZipFile(RAW / "gtfs" / "mtta_gtfs.zip")
     rd = lambda n: pd.read_csv(io.BytesIO(z.read(n)), dtype=str)
     shapes, trips, routes = rd("shapes.txt"), rd("trips.txt"), rd("routes.txt")
+    trips = trips[trips.service_id.isin(current_calendar(rd("calendar.txt"), feed_date()).service_id)]
+    shapes = shapes[shapes.shape_id.isin(trips.shape_id)]
     shapes["seq"] = shapes.shape_pt_sequence.astype(int)
     lines = [{"shape_id": sid, "geometry": LineString(zip(g.shape_pt_lon.astype(float), g.shape_pt_lat.astype(float)))}
              for sid, g in shapes.sort_values("seq").groupby("shape_id")]

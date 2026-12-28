@@ -19,8 +19,11 @@ schedule. analysis/validate_r5.py compares it with a full router on a sample.
 Writes data/derived/transit_<window>_<wait>.npz with stop ids, stop coordinates
 and the stop-to-stop minutes matrix (inf beyond the budget).
 """
+import datetime as dt
 import io
+import json
 import zipfile
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -40,11 +43,43 @@ def hms(s):
     return h * 60 + m + sec / 60
 
 
+def feed_date():
+    """The local day the feed was downloaded: the day whose service we model."""
+    items = json.loads((RAW / "gtfs" / "manifest.json").read_text())
+    at = next(e["fetched_at"] for e in items if e["file"] == "mtta_gtfs.zip")
+    return dt.datetime.fromisoformat(at).astimezone(ZoneInfo("America/Chicago")).strftime("%Y%m%d")
+
+
+DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+
+def current_calendar(cal, on):
+    """Only the service in force on `on` (YYYYMMDD), chosen separately for weekdays
+    (rows running all of Mon-Fri), Saturday and Sunday, the units the model uses.
+
+    One feed can hold back-to-back service periods (e.g. Dec 7-19 and Dec 20-Apr 10)
+    that each list the full timetable. Counting both would double every route's
+    frequency. If no period covers the date, use the next one to start, or failing
+    that the last one to end. A row counts only on the days it was chosen for.
+    """
+    out = cal.copy()
+    for days in (DAYS[:5], DAYS[5:6], DAYS[6:]):
+        rows = cal[(cal[days] == "1").all(axis=1)]
+        active = rows[(rows.start_date <= on) & (rows.end_date >= on)]
+        if active.empty:
+            later = rows[rows.start_date > on]
+            active = (later[later.start_date == later.start_date.min()] if len(later)
+                      else rows[rows.end_date == rows.end_date.max()])
+        out.loc[~out.index.isin(active.index), days] = "0"
+    return out[(out[DAYS] == "1").any(axis=1)]
+
+
 def load():
     z = zipfile.ZipFile(RAW / "gtfs" / "mtta_gtfs.zip")
     rd = lambda n: pd.read_csv(io.BytesIO(z.read(n)), dtype=str)
     stops, trips, st, cal, info = (rd(n) for n in ["stops.txt", "trips.txt", "stop_times.txt",
                                                    "calendar.txt", "feed_info.txt"])
+    cal = current_calendar(cal, feed_date())
     st["arr"] = st.arrival_time.map(hms)
     st["dep"] = st.departure_time.map(hms)
     st["seq"] = st.stop_sequence.astype(int)
@@ -136,7 +171,10 @@ def stop_matrix(stops, st, cal, window, wait):
 def build():
     stops, st, cal, info = load()
     start, end = info.feed_start_date.iloc[0], info.feed_end_date.iloc[0]
-    print(f"gtfs: feed valid {start}-{end}, {len(stops)} stops")
+    print(f"gtfs: feed valid {start}-{end}, {len(stops)} stops; modeling the service of {feed_date()}: "
+          f"{', '.join(sorted(cal.service_id))}")
+    if end < feed_date():
+        print(f"::warning::MetroLink's feed expired on {end}; bus figures use that last schedule")
     summary = []
     for w in WINDOW_ORDER:
         for wait in WAIT_MODES:

@@ -1,5 +1,5 @@
 {
- "built": "2026-11-10",
+ "built": "2026-12-27",
  "data_as_of": "2026-11-06",
  "county": {
   "acs_pop": 680794,
@@ -38,28 +38,28 @@
    "pantries_open_in_county": 53,
    "pantries_weekly_in_county": 50,
    "planned": {
-    "share_county": 0.593,
-    "share_high_need": 0.951,
-    "poor_no_access_county": 23104,
-    "poor_no_access_high_need": 2201,
-    "nov_no_access_county": 3284,
+    "share_county": 0.591,
+    "share_high_need": 0.947,
+    "poor_no_access_county": 23350,
+    "poor_no_access_high_need": 2379,
+    "nov_no_access_county": 3344,
     "gap_tracts": 2,
-    "share_county_weekly_only": 0.578,
-    "share_county_ignore_eligibility": 0.594,
-    "share_county_unlisted_counted_open": 0.6,
-    "share_high_need_unlisted_counted_open": 0.968
+    "share_county_weekly_only": 0.576,
+    "share_county_ignore_eligibility": 0.592,
+    "share_county_unlisted_counted_open": 0.598,
+    "share_high_need_unlisted_counted_open": 0.963
    },
    "walk_up": {
     "share_county": 0.489,
     "share_high_need": 0.782,
-    "poor_no_access_county": 34933,
-    "poor_no_access_high_need": 10530,
-    "nov_no_access_county": 5656,
+    "poor_no_access_county": 34928,
+    "poor_no_access_high_need": 10525,
+    "nov_no_access_county": 5654,
     "gap_tracts": 14,
     "share_county_weekly_only": 0.447,
     "share_county_ignore_eligibility": 0.49,
-    "share_county_unlisted_counted_open": 0.515,
-    "share_high_need_unlisted_counted_open": 0.862
+    "share_county_unlisted_counted_open": 0.516,
+    "share_high_need_unlisted_counted_open": 0.863
    }
   },
   "weekday_evening": {
@@ -68,16 +68,16 @@
    "pantries_open_in_county": 17,
    "pantries_weekly_in_county": 15,
    "planned": {
-    "share_county": 0.304,
-    "share_high_need": 0.535,
-    "poor_no_access_county": 58036,
-    "poor_no_access_high_need": 20975,
-    "nov_no_access_county": 10813,
+    "share_county": 0.301,
+    "share_high_need": 0.534,
+    "poor_no_access_county": 58261,
+    "poor_no_access_high_need": 21027,
+    "nov_no_access_county": 10849,
     "gap_tracts": 24,
-    "share_county_weekly_only": 0.289,
-    "share_county_ignore_eligibility": 0.313,
-    "share_county_unlisted_counted_open": 0.362,
-    "share_high_need_unlisted_counted_open": 0.678
+    "share_county_weekly_only": 0.287,
+    "share_county_ignore_eligibility": 0.311,
+    "share_county_unlisted_counted_open": 0.36,
+    "share_high_need_unlisted_counted_open": 0.677
    },
    "walk_up": {
     "share_county": 0.188,
@@ -99,15 +99,15 @@
    "pantries_weekly_in_county": 8,
    "planned": {
     "share_county": 0.273,
-    "share_high_need": 0.501,
-    "poor_no_access_county": 60429,
-    "poor_no_access_high_need": 22528,
-    "nov_no_access_county": 11076,
+    "share_high_need": 0.496,
+    "poor_no_access_county": 60473,
+    "poor_no_access_high_need": 22663,
+    "nov_no_access_county": 11113,
     "gap_tracts": 28,
     "share_county_weekly_only": 0.235,
     "share_county_ignore_eligibility": 0.273,
-    "share_county_unlisted_counted_open": 0.36,
-    "share_high_need_unlisted_counted_open": 0.73
+    "share_county_unlisted_counted_open": 0.358,
+    "share_high_need_unlisted_counted_open": 0.719
    },
    "walk_up": {
     "share_county": 0.129,
@@ -240,6 +240,38 @@
    {
     "window": "weekday_day",
     "rank": 8,
+    "GEOID": "40143007650",
+    "tract": "76.50",
+    "label": "Tulsa: near E 81st St & Lewis Ave",
+    "need_pctl": 0.846,
+    "poverty_rate": 0.291,
+    "poverty_rate_moe": 0.087,
+    "no_vehicle_rate": 0.137,
+    "snap_rate": 0.179,
+    "share_access": 0.814,
+    "people_in_poverty_no_access": 140,
+    "no_vehicle_hh_no_access": 33,
+    "shaky_components": 0
+   },
+   {
+    "window": "weekday_day",
+    "rank": 9,
+    "GEOID": "40143001600",
+    "tract": "16",
+    "label": "Tulsa: near E Archer St",
+    "need_pctl": 0.899,
+    "poverty_rate": 0.343,
+    "poverty_rate_moe": 0.086,
+    "no_vehicle_rate": 0.066,
+    "snap_rate": 0.381,
+    "share_access": 0.943,
+    "people_in_poverty_no_access": 103,
+    "no_vehicle_hh_no_access": 7,
+    "shaky_components": 0
+   },
+   {
+    "window": "weekday_day",
+    "rank": 10,
     "GEOID": "40143005700",
     "tract": "57",
     "label": "Tulsa: near E 46th St N & Peoria Ave",
@@ -251,38 +283,6 @@
     "share_access": 0.839,
     "people_in_poverty_no_access": 94,
     "no_vehicle_hh_no_access": 14,
-    "shaky_components": 0
-   },
-   {
-    "window": "weekday_day",
-    "rank": 9,
-    "GEOID": "40143007646",
-    "tract": "76.46",
-    "label": "Tulsa: near E 81st St & Mingo Rd",
-    "need_pctl": 0.861,
-    "poverty_rate": 0.229,
-    "poverty_rate_moe": 0.072,
-    "no_vehicle_rate": 0.211,
-    "snap_rate": 0.138,
-    "share_access": 0.882,
-    "people_in_poverty_no_access": 90,
-    "no_vehicle_hh_no_access": 46,
-    "shaky_components": 0
-   },
-   {
-    "window": "weekday_day",
-    "rank": 10,
-    "GEOID": "40143001600",
-    "tract": "16",
-    "label": "Tulsa: near E Archer St",
-    "need_pctl": 0.899,
-    "poverty_rate": 0.343,
-    "poverty_rate_moe": 0.086,
-    "no_vehicle_rate": 0.066,
-    "snap_rate": 0.381,
-    "share_access": 0.964,
-    "people_in_poverty_no_access": 65,
-    "no_vehicle_hh_no_access": 4,
     "shaky_components": 0
    }
   ],
@@ -476,9 +476,9 @@
     "poverty_rate_moe": 0.068,
     "no_vehicle_rate": 0.097,
     "snap_rate": 0.38,
-    "share_access": 0.294,
-    "people_in_poverty_no_access": 1133,
-    "no_vehicle_hh_no_access": 88,
+    "share_access": 0.325,
+    "people_in_poverty_no_access": 1083,
+    "no_vehicle_hh_no_access": 84,
     "shaky_components": 0
    },
    {
@@ -616,7 +616,7 @@
    "vehicle_heavy": 8,
    "poverty_200": 9,
    "poverty_only": 9,
-   "walk_up_wait": 5
+   "walk_up_wait": 6
   },
   "weekday_evening": {
    "vehicle_heavy": 10,
@@ -632,7 +632,7 @@
   }
  },
  "top_tracts_with_shaky_component": 1,
- "top_tracts_total": 19,
+ "top_tracts_total": 20,
  "lead_example": {
   "GEOID": "40143006801",
   "label": "Tulsa: near E 61st St & Peoria Ave",
@@ -871,7 +871,7 @@
     "hour": 16,
     "pantries": 2,
     "pantries_weekly": 2,
-    "buses": 78
+    "buses": 79
    },
    {
     "day": 2,
@@ -885,14 +885,14 @@
     "hour": 18,
     "pantries": 3,
     "pantries_weekly": 3,
-    "buses": 65
+    "buses": 67
    },
    {
     "day": 2,
     "hour": 19,
     "pantries": 2,
     "pantries_weekly": 2,
-    "buses": 23
+    "buses": 25
    },
    {
     "day": 2,
@@ -983,7 +983,7 @@
     "hour": 16,
     "pantries": 4,
     "pantries_weekly": 3,
-    "buses": 78
+    "buses": 79
    },
    {
     "day": 3,
@@ -997,14 +997,14 @@
     "hour": 18,
     "pantries": 4,
     "pantries_weekly": 2,
-    "buses": 65
+    "buses": 67
    },
    {
     "day": 3,
     "hour": 19,
     "pantries": 4,
     "pantries_weekly": 3,
-    "buses": 23
+    "buses": 25
    },
    {
     "day": 3,
@@ -1095,7 +1095,7 @@
     "hour": 16,
     "pantries": 5,
     "pantries_weekly": 4,
-    "buses": 78
+    "buses": 79
    },
    {
     "day": 4,
@@ -1109,14 +1109,14 @@
     "hour": 18,
     "pantries": 3,
     "pantries_weekly": 2,
-    "buses": 65
+    "buses": 67
    },
    {
     "day": 4,
     "hour": 19,
     "pantries": 1,
     "pantries_weekly": 1,
-    "buses": 23
+    "buses": 25
    },
    {
     "day": 4,
@@ -1207,7 +1207,7 @@
     "hour": 16,
     "pantries": 4,
     "pantries_weekly": 4,
-    "buses": 78
+    "buses": 79
    },
    {
     "day": 5,
@@ -1221,14 +1221,14 @@
     "hour": 18,
     "pantries": 0,
     "pantries_weekly": 0,
-    "buses": 65
+    "buses": 67
    },
    {
     "day": 5,
     "hour": 19,
     "pantries": 0,
     "pantries_weekly": 0,
-    "buses": 23
+    "buses": 25
    },
    {
     "day": 5,
@@ -1319,7 +1319,7 @@
     "hour": 16,
     "pantries": 2,
     "pantries_weekly": 2,
-    "buses": 78
+    "buses": 79
    },
    {
     "day": 6,
@@ -1333,14 +1333,14 @@
     "hour": 18,
     "pantries": 2,
     "pantries_weekly": 2,
-    "buses": 65
+    "buses": 67
    },
    {
     "day": 6,
     "hour": 19,
     "pantries": 2,
     "pantries_weekly": 2,
-    "buses": 23
+    "buses": 25
    },
    {
     "day": 6,
@@ -1563,7 +1563,7 @@
  ],
  "siting": {
   "weekday_evening": {
-   "people_in_poverty_without_access": 58995,
+   "people_in_poverty_without_access": 59228,
    "sites": [
     {
      "stop_id": "7056",
@@ -1595,8 +1595,8 @@
      "stop_name": "71st St & Wheeling Dr",
      "lon": -95.96288,
      "lat": 36.06092,
-     "people_in_poverty_newly_within_budget": 9921,
-     "residents_newly_within_budget": 50831,
+     "people_in_poverty_newly_within_budget": 9910,
+     "residents_newly_within_budget": 50617,
      "main_tracts": [
       {
        "GEOID": "40143006801",
@@ -1616,12 +1616,12 @@
      ]
     },
     {
-     "stop_id": "7012",
-     "stop_name": "1st St & Cincinnati Ave",
-     "lon": -95.99011,
-     "lat": 36.15609,
-     "people_in_poverty_newly_within_budget": 5319,
-     "residents_newly_within_budget": 26603,
+     "stop_id": "7100",
+     "stop_name": "Denver Avenue Station",
+     "lon": -95.99339,
+     "lat": 36.15181,
+     "people_in_poverty_newly_within_budget": 5366,
+     "residents_newly_within_budget": 26720,
      "main_tracts": [
       {
        "GEOID": "40143004600",
@@ -1643,15 +1643,15 @@
    ]
   },
   "saturday": {
-   "people_in_poverty_without_access": 61070,
+   "people_in_poverty_without_access": 61166,
    "sites": [
     {
      "stop_id": "9013",
      "stop_name": "71st St & Wheeling Dr",
      "lon": -95.96288,
      "lat": 36.06092,
-     "people_in_poverty_newly_within_budget": 8717,
-     "residents_newly_within_budget": 44833,
+     "people_in_poverty_newly_within_budget": 9001,
+     "residents_newly_within_budget": 45632,
      "main_tracts": [
       {
        "GEOID": "40143006801",
@@ -1671,37 +1671,12 @@
      ]
     },
     {
-     "stop_id": "7643",
-     "stop_name": "4th St & Harvard Ave",
-     "lon": -95.9407,
-     "lat": 36.15603,
-     "people_in_poverty_newly_within_budget": 7958,
-     "residents_newly_within_budget": 32278,
-     "main_tracts": [
-      {
-       "GEOID": "40143002100",
-       "label": "Tulsa: near E 11th St",
-       "poor_est": 1057
-      },
-      {
-       "GEOID": "40143002500",
-       "label": "Tulsa: near E Archer St",
-       "poor_est": 986
-      },
-      {
-       "GEOID": "40143000300",
-       "label": "Tulsa: near E Apache St & Harvard Ave",
-       "poor_est": 940
-      }
-     ]
-    },
-    {
-     "stop_id": "7098",
+     "stop_id": "7100",
      "stop_name": "Denver Avenue Station",
-     "lon": -95.99388,
-     "lat": 36.15162,
-     "people_in_poverty_newly_within_budget": 3645,
-     "residents_newly_within_budget": 20406,
+     "lon": -95.99339,
+     "lat": 36.15181,
+     "people_in_poverty_newly_within_budget": 7774,
+     "residents_newly_within_budget": 36718,
      "main_tracts": [
       {
        "GEOID": "40143004600",
@@ -1709,14 +1684,39 @@
        "poor_est": 1245
       },
       {
-       "GEOID": "40143002700",
-       "label": "Tulsa: near E 11th St",
-       "poor_est": 489
+       "GEOID": "40143002500",
+       "label": "Tulsa: near E Archer St",
+       "poor_est": 1086
       },
       {
-       "GEOID": "40143003100",
+       "GEOID": "40143002100",
        "label": "Tulsa: near E 11th St",
-       "poor_est": 438
+       "poor_est": 1057
+      }
+     ]
+    },
+    {
+     "stop_id": "7390",
+     "stop_name": "Pine &  N 68th E Ave",
+     "lon": -95.90089,
+     "lat": 36.17701,
+     "people_in_poverty_newly_within_budget": 4809,
+     "residents_newly_within_budget": 17311,
+     "main_tracts": [
+      {
+       "GEOID": "40143000300",
+       "label": "Tulsa: near E Apache St & Harvard Ave",
+       "poor_est": 886
+      },
+      {
+       "GEOID": "40143006000",
+       "label": "Tulsa: near E Pine St",
+       "poor_est": 831
+      },
+      {
+       "GEOID": "40143008200",
+       "label": "Tulsa: near E Archer St & Memorial Dr",
+       "poor_est": 662
       }
      ]
     }
@@ -1808,8 +1808,8 @@
    "ok": true,
    "pairs": 300,
    "brute_beats_model_by_3min_plus": 0,
-   "same_reachable_verdict": 1.0,
-   "model_reaches_but_one_bus_cannot": 0,
+   "same_reachable_verdict": 0.993,
+   "model_reaches_but_one_bus_cannot": 2,
    "one_bus_reaches_but_model_cannot": 0
   }
  },
@@ -1821,54 +1821,54 @@
  },
  "r5": {
   "weekday_day": {
-   "departure": "2026-11-10T10:00:00",
+   "departure": "2026-12-29T10:00:00",
    "blocks": 500,
-   "planned_vs_r5_p5_agree": 0.9449112087072752,
+   "planned_vs_r5_p5_agree": 0.9439246387881103,
    "walkup_vs_r5_p50_agree": 0.9601553052001782,
    "share_reach_model_planned": 0.5511106867799631,
-   "share_reach_r5_p5": 0.5225001591241805,
+   "share_reach_r5_p5": 0.5215135892050156,
    "share_reach_model_walkup": 0.44745719559544267,
    "share_reach_r5_p50": 0.43294507033288776,
-   "minutes_model_minus_r5_p5_median": -0.08672453169600303,
+   "minutes_model_minus_r5_p5_median": -0.11660218858431826,
    "minutes_model_minus_r5_p5_iqr": [
-    -1.6899013956488922,
-    1.53592536063098
+    -1.7035019330821655,
+    1.5313776749880175
    ]
   },
   "weekday_evening": {
-   "departure": "2026-11-10T17:30:00",
+   "departure": "2026-12-29T17:30:00",
    "blocks": 500,
-   "planned_vs_r5_p5_agree": 0.9273757240150213,
+   "planned_vs_r5_p5_agree": 0.9298580612309847,
    "walkup_vs_r5_p50_agree": 0.9810642225192541,
    "share_reach_model_planned": 0.32302208643625485,
-   "share_reach_r5_p5": 0.2921519954172236,
+   "share_reach_r5_p5": 0.2857870281968048,
    "share_reach_model_walkup": 0.18331105594806188,
    "share_reach_r5_p50": 0.17907835274648334,
-   "minutes_model_minus_r5_p5_median": 0.3846988070865436,
+   "minutes_model_minus_r5_p5_median": 0.13441449801390704,
    "minutes_model_minus_r5_p5_iqr": [
-    -1.3726004792676334,
-    1.8886257063171374
+    -1.3942342990881889,
+    1.8889969414018637
    ]
   },
   "saturday": {
-   "departure": "2026-11-14T10:00:00",
+   "departure": "2027-01-02T10:00:00",
    "blocks": 500,
-   "planned_vs_r5_p5_agree": 0.9500031824836103,
+   "planned_vs_r5_p5_agree": 0.9486028896951181,
    "walkup_vs_r5_p50_agree": 0.9760995480873274,
-   "share_reach_model_planned": 0.310546750684234,
+   "share_reach_model_planned": 0.30914645789574186,
    "share_reach_r5_p5": 0.3052320030551843,
    "share_reach_model_walkup": 0.16249761313729233,
    "share_reach_r5_p50": 0.15272738845394945,
-   "minutes_model_minus_r5_p5_median": 0.0991312240253377,
+   "minutes_model_minus_r5_p5_median": 0.08122250358102923,
    "minutes_model_minus_r5_p5_iqr": [
-    -1.3942342990881889,
-    1.9476884494648878
+    -1.4631502241809407,
+    1.8421425860470304
    ]
   }
  },
  "gtfs": {
-  "feed_start": "20260910",
-  "feed_end": "20261205"
+  "feed_start": "20261207",
+  "feed_end": "20270410"
  },
  "config": {
   "walk_mph": 3.0,

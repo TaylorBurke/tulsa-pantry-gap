@@ -1,6 +1,6 @@
 {
  "weekday_evening": {
-  "people_in_poverty_without_access": 58995,
+  "people_in_poverty_without_access": 59228,
   "sites": [
    {
     "stop_id": "7056",
@@ -32,8 +32,8 @@
     "stop_name": "71st St & Wheeling Dr",
     "lon": -95.96288,
     "lat": 36.06092,
-    "people_in_poverty_newly_within_budget": 9921,
-    "residents_newly_within_budget": 50831,
+    "people_in_poverty_newly_within_budget": 9910,
+    "residents_newly_within_budget": 50617,
     "main_tracts": [
      {
       "GEOID": "40143006801",
@@ -53,12 +53,12 @@
     ]
    },
    {
-    "stop_id": "7012",
-    "stop_name": "1st St & Cincinnati Ave",
-    "lon": -95.99011,
-    "lat": 36.15609,
-    "people_in_poverty_newly_within_budget": 5319,
-    "residents_newly_within_budget": 26603,
+    "stop_id": "7100",
+    "stop_name": "Denver Avenue Station",
+    "lon": -95.99339,
+    "lat": 36.15181,
+    "people_in_poverty_newly_within_budget": 5366,
+    "residents_newly_within_budget": 26720,
     "main_tracts": [
      {
       "GEOID": "40143004600",
@@ -80,15 +80,15 @@
   ]
  },
  "saturday": {
-  "people_in_poverty_without_access": 61070,
+  "people_in_poverty_without_access": 61166,
   "sites": [
    {
     "stop_id": "9013",
     "stop_name": "71st St & Wheeling Dr",
     "lon": -95.96288,
     "lat": 36.06092,
-    "people_in_poverty_newly_within_budget": 8717,
-    "residents_newly_within_budget": 44833,
+    "people_in_poverty_newly_within_budget": 9001,
+    "residents_newly_within_budget": 45632,
     "main_tracts": [
      {
       "GEOID": "40143006801",
@@ -108,37 +108,12 @@
     ]
    },
    {
-    "stop_id": "7643",
-    "stop_name": "4th St & Harvard Ave",
-    "lon": -95.9407,
-    "lat": 36.15603,
-    "people_in_poverty_newly_within_budget": 7958,
-    "residents_newly_within_budget": 32278,
-    "main_tracts": [
-     {
-      "GEOID": "40143002100",
-      "label": "Tulsa: near E 11th St",
-      "poor_est": 1057
-     },
-     {
-      "GEOID": "40143002500",
-      "label": "Tulsa: near E Archer St",
-      "poor_est": 986
-     },
-     {
-      "GEOID": "40143000300",
-      "label": "Tulsa: near E Apache St & Harvard Ave",
-      "poor_est": 940
-     }
-    ]
-   },
-   {
-    "stop_id": "7098",
+    "stop_id": "7100",
     "stop_name": "Denver Avenue Station",
-    "lon": -95.99388,
-    "lat": 36.15162,
-    "people_in_poverty_newly_within_budget": 3645,
-    "residents_newly_within_budget": 20406,
+    "lon": -95.99339,
+    "lat": 36.15181,
+    "people_in_poverty_newly_within_budget": 7774,
+    "residents_newly_within_budget": 36718,
     "main_tracts": [
      {
       "GEOID": "40143004600",
@@ -146,14 +121,39 @@
       "poor_est": 1245
      },
      {
-      "GEOID": "40143002700",
-      "label": "Tulsa: near E 11th St",
-      "poor_est": 489
+      "GEOID": "40143002500",
+      "label": "Tulsa: near E Archer St",
+      "poor_est": 1086
      },
      {
-      "GEOID": "40143003100",
+      "GEOID": "40143002100",
       "label": "Tulsa: near E 11th St",
-      "poor_est": 438
+      "poor_est": 1057
+     }
+    ]
+   },
+   {
+    "stop_id": "7390",
+    "stop_name": "Pine &  N 68th E Ave",
+    "lon": -95.90089,
+    "lat": 36.17701,
+    "people_in_poverty_newly_within_budget": 4809,
+    "residents_newly_within_budget": 17311,
+    "main_tracts": [
+     {
+      "GEOID": "40143000300",
+      "label": "Tulsa: near E Apache St & Harvard Ave",
+      "poor_est": 886
+     },
+     {
+      "GEOID": "40143006000",
+      "label": "Tulsa: near E Pine St",
+      "poor_est": 831
+     },
+     {
+      "GEOID": "40143008200",
+      "label": "Tulsa: near E Archer St & Memorial Dr",
+      "poor_est": 662
      }
     ]
    }
