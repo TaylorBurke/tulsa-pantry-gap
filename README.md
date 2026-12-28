@@ -8,11 +8,11 @@ A personal project built only on public data. It is not a product of, and is not
 
 ## What the data says (build of 2026-11-06)
 
-- **It's when, not where.** In the 52 highest-need tracts (top quarter of the need index, 154,111 people), **95%** of residents can reach an open pantry within 30 minutes by walking and bus on a weekday daytime. After 5pm it's **54%**; on Saturday **50%**.
+- **It's when, not where.** In the 52 highest-need tracts (top quarter of the need index, 154,111 people), **95%** of residents can reach an open pantry within 30 minutes by walking and bus on a weekday daytime. After 5pm it's **53%**; on Saturday **50%**.
 - Of the 69 general-public pantries in the county, **53** hold weekday daytime hours, **17** weekday evening hours and **12** Saturday hours (only 8 every Saturday).
-- People in poverty in high-need tracts with no open pantry in reach: about **2,200** on a weekday daytime, **21,000** on a weekday evening, **22,500** on Saturday.
+- People in poverty in high-need tracts with no open pantry in reach: about **2,400** on a weekday daytime, **21,000** on a weekday evening, **22,700** on Saturday.
 - The top gap for both evenings and Saturdays is the tract around **E 61st St & Peoria Ave** (tract 68.01): 47% poverty (±13), 28% of households without a car. Two pantries are open within a mile on weekdays; after 5pm the nearest open one is 7.2 km away, on Saturday 5.0 km.
-- A first-cut mobile-pantry screen puts the best Saturday site at the bus stop at 71st St & Wheeling Dr, which serves the 61st & Peoria area (about 8,700 more people in poverty within 30 minutes), then 4th St & Harvard Ave (about 8,000 more). For weekday evenings: 31st St & Garnett Rd, then 71st & Wheeling (about 10,000 and 9,900).
+- A first-cut mobile-pantry screen puts the best Saturday site at the bus stop at 71st St & Wheeling Dr, which serves the 61st & Peoria area (about 9,000 more people in poverty within 30 minutes), then Denver Avenue Station (about 7,800 more). For weekday evenings: 31st St & Garnett Rd, then 71st & Wheeling (about 10,000 and 9,900).
 - If riders walk up without checking the schedule (waiting half the time between buses), high-need reach falls to 78% / 34% / 19%.
 
 Numbers on the site are regenerated from the data on every build; the list above is a snapshot.
@@ -36,7 +36,7 @@ Numbers on the site are regenerated from the data on every build; the list above
 - **Pantries**: general-public pantry programs only; school pantries, senior CSFP and meal programs are excluded. Regular sessions include "2nd and 4th Saturday" rules. City, ZIP, school-district and county service-area limits are applied (`data/manual/service_areas.csv`, hand-coded from the listings' eligibility text).
 - **Windows**: weekday 8am-5pm, weekday after 5pm, Saturday; a session counts if it overlaps the window by 30+ minutes.
 - **Travel time**: from each populated 2020 block, walk (3 mph, straight line x 1.3) or walk + bus (up to one transfer) + walk, within 30 minutes. Bus legs: frequency-based approximation on the GTFS schedule (median run times; waits from headways; 5-minute first wait for a schedule-checking rider, half-headway in the "walk up" variant).
-- **Why not a router?** The approximation is fast and transparent. `analysis/validate_r5.py` runs R5 (r5py) on a 500-block sample with the real street network and timetable: verdicts agree for 93-95% of residents (planned vs R5's 5th percentile) and 96-98% (walk-up vs R5's median); the model is 1-3 points optimistic on reach. Good enough, so R5 stays a validation step.
+- **Why not a router?** The approximation is fast and transparent. `analysis/validate_r5.py` runs R5 (r5py) on a 500-block sample with the real street network and timetable: verdicts agree for 93-95% of residents (planned vs R5's 5th percentile) and 96-98% (walk-up vs R5's median); the model is 0-4 points optimistic on reach. Good enough, so R5 stays a validation step.
 - **Gap**: high need and under half of residents reach an open pantry. Ranked by people in poverty without access (ACS poverty count x block-weighted no-access share).
 
 ## Pipeline
@@ -75,7 +75,7 @@ Python deps are locked with uv (`pyproject.toml`, `uv.lock`); r5py is in the opt
 1. Tract ACS populations sum to the county (680,794); populated 2020 blocks sum to the 2020 census count (669,279).
 2. Three tracts (highest-need, median, lowest-need) recomputed from the raw Census text with the `csv` module match exactly. Tract 10: 416 of 1,299 people below poverty, 330 of 711 households without a car, 347 of 711 on SNAP.
 3. USDA's tract tabulation: correlation 1.00 (poverty), 0.98 (zero-vehicle), 0.99 (SNAP).
-4. Brute-force one-bus trips from `stop_times.txt` never beat the model by more than 3 minutes (300 pairs; same verdict in 100%).
+4. Brute-force one-bus trips from `stop_times.txt` never beat the model by more than 3 minutes (300 pairs; same verdict in 99%).
 5. R5 cross-check (above).
 6. Hand trace of the lead tract (61st & Peoria): nearest open pantries by window, distances and minutes.
 
@@ -97,7 +97,7 @@ npx wrangler@4 pages deploy site --project-name tulsa-pantry-gap --branch main -
 
 ### Monthly refresh
 
-`.github/workflows/monthly-refresh.yml` runs on the 5th of every month (and on demand from the Actions tab). It runs `make refresh`, rebuilds the brief PDF, commits `data/derived` and `site` to `main`, and deploys. The footer's "Pantry data as of" date is the Food Finder download date. A failed check or headline assertion stops the job before anything is committed or deployed. Needs repo secrets `CLOUDFLARE_API_TOKEN` (Pages edit) and `CLOUDFLARE_ACCOUNT_ID`.
+`.github/workflows/monthly-refresh.yml` runs on the 5th of every month (and on demand from the Actions tab). It runs `make refresh`, rebuilds the brief PDF, commits `data/derived` and `site` to `main`, and deploys. If the bus feed lists several service periods, only the one in force on the download date is modeled. The footer's "Pantry data as of" date is the Food Finder download date. A failed check or headline assertion stops the job before anything is committed or deployed. Needs repo secrets `CLOUDFLARE_API_TOKEN` (Pages edit) and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## License
 

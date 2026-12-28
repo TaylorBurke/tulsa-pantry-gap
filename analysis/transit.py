@@ -50,20 +50,27 @@ def feed_date():
     return dt.datetime.fromisoformat(at).astimezone(ZoneInfo("America/Chicago")).strftime("%Y%m%d")
 
 
+DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+
 def current_calendar(cal, on):
-    """Only the calendar rows in force on `on` (YYYYMMDD).
+    """Only the calendar rows in force on `on` (YYYYMMDD), chosen per day of the week.
 
     One feed can hold back-to-back service periods (e.g. Dec 7-19 and Dec 20-Apr 10)
     that each list the full timetable. Counting both would double every route's
-    frequency. If no period covers the day, use the next one to start, or failing
-    that the last one to end.
+    frequency. If no period covers the date for some day of the week, use the next
+    one to start, or failing that the last one to end, so no day loses its service.
     """
-    active = cal[(cal.start_date <= on) & (cal.end_date >= on)]
-    if active.empty:
-        later = cal[cal.start_date > on]
-        active = (later[later.start_date == later.start_date.min()] if len(later)
-                  else cal[cal.end_date == cal.end_date.max()])
-    return active
+    keep = set()
+    for day in DAYS:
+        rows = cal[cal[day] == "1"]
+        active = rows[(rows.start_date <= on) & (rows.end_date >= on)]
+        if active.empty:
+            later = rows[rows.start_date > on]
+            active = (later[later.start_date == later.start_date.min()] if len(later)
+                      else rows[rows.end_date == rows.end_date.max()])
+        keep |= set(active.index)
+    return cal.loc[sorted(keep)]
 
 
 def load():

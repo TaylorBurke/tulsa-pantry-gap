@@ -15,6 +15,7 @@ minutes" and the minutes to the nearest one. Writes data/derived/validate_r5.jso
 """
 import datetime as dt
 import json
+import os
 import sys
 import zipfile
 
@@ -23,14 +24,26 @@ import pandas as pd
 import geopandas as gpd
 
 from config import RAW, DERIVED, CRS_M, BUDGET_MIN, WALK_M_PER_MIN
+from transit import DAYS, feed_date, load
 
 N_SAMPLE = 500
-# Dates inside the GTFS feed (2026-09-10 to 2026-12-05), avoiding holidays.
-DEPARTURES = {
-    "weekday_day": dt.datetime(2026, 11, 10, 10, 0),      # Tuesday
-    "weekday_evening": dt.datetime(2026, 11, 10, 17, 30),  # Tuesday
-    "saturday": dt.datetime(2026, 11, 14, 10, 0),          # Saturday
+DEPARTURES = {  # window -> (day of the week, departure time)
+    "weekday_day": ("tuesday", dt.time(10, 0)),
+    "weekday_evening": ("tuesday", dt.time(17, 30)),
+    "saturday": ("saturday", dt.time(10, 0)),
 }
+
+
+def departure(cal, on, day, at):
+    """The first such day, from `on`, inside the service period the model uses."""
+    row = cal[cal[day] == "1"].iloc[0]
+    start, end = (dt.datetime.strptime(x, "%Y%m%d").date() for x in (row.start_date, row.end_date))
+    d = max(start, dt.datetime.strptime(on, "%Y%m%d").date())
+    if d > end - dt.timedelta(days=6):  # period over or nearly so: take its last full week
+        d = max(start, end - dt.timedelta(days=6))
+    d += dt.timedelta(days=(DAYS.index(day) - d.weekday()) % 7)
+    assert start <= d <= end, f"no {day} between {start} and {end}"
+    return dt.datetime.combine(d, at)
 
 
 def r5_gtfs():
@@ -52,7 +65,7 @@ def reach(x):
 
 
 def main():
-    sys.argv += ["--max-memory", "12G"]
+    sys.argv += ["--max-memory", os.environ.get("R5_MAX_MEMORY", "12G")]
     import r5py  # imported late: starts a JVM
 
     blocks = pd.read_parquet(DERIVED / "blocks_access.parquet")
@@ -67,7 +80,9 @@ def main():
     out = {}
     s = sample.set_index("GEOID20")
     pw = s.POP20
-    for w, when in DEPARTURES.items():
+    cal = load()[2]
+    for w, (day, at) in DEPARTURES.items():
+        when = departure(cal, feed_date(), day, at)
         dest = pantries[pantries[f"open_{w}"]]
         dests = gpd.GeoDataFrame({"id": dest.location_id.astype(str).values},
                                  geometry=dest.geometry.values, crs="EPSG:4326")
