@@ -61,7 +61,7 @@ def current_calendar(cal, on):
     frequency. If no period covers the date for some day of the week, use the next
     one to start, or failing that the last one to end, so no day loses its service.
     """
-    keep = set()
+    out = cal.copy()
     for day in DAYS:
         rows = cal[cal[day] == "1"]
         active = rows[(rows.start_date <= on) & (rows.end_date >= on)]
@@ -69,8 +69,8 @@ def current_calendar(cal, on):
             later = rows[rows.start_date > on]
             active = (later[later.start_date == later.start_date.min()] if len(later)
                       else rows[rows.end_date == rows.end_date.max()])
-        keep |= set(active.index)
-    return cal.loc[sorted(keep)]
+        out.loc[~out.index.isin(active.index), day] = "0"  # a row counts only on the days it was chosen for
+    return out[(out[DAYS] == "1").any(axis=1)]
 
 
 def load():
