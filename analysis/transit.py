@@ -54,22 +54,23 @@ DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sun
 
 
 def current_calendar(cal, on):
-    """Only the calendar rows in force on `on` (YYYYMMDD), chosen per day of the week.
+    """Only the service in force on `on` (YYYYMMDD), chosen separately for weekdays
+    (rows running all of Mon-Fri), Saturday and Sunday, the units the model uses.
 
     One feed can hold back-to-back service periods (e.g. Dec 7-19 and Dec 20-Apr 10)
     that each list the full timetable. Counting both would double every route's
-    frequency. If no period covers the date for some day of the week, use the next
-    one to start, or failing that the last one to end, so no day loses its service.
+    frequency. If no period covers the date, use the next one to start, or failing
+    that the last one to end. A row counts only on the days it was chosen for.
     """
     out = cal.copy()
-    for day in DAYS:
-        rows = cal[cal[day] == "1"]
+    for days in (DAYS[:5], DAYS[5:6], DAYS[6:]):
+        rows = cal[(cal[days] == "1").all(axis=1)]
         active = rows[(rows.start_date <= on) & (rows.end_date >= on)]
         if active.empty:
             later = rows[rows.start_date > on]
             active = (later[later.start_date == later.start_date.min()] if len(later)
                       else rows[rows.end_date == rows.end_date.max()])
-        out.loc[~out.index.isin(active.index), day] = "0"  # a row counts only on the days it was chosen for
+        out.loc[~out.index.isin(active.index), days] = "0"
     return out[(out[DAYS] == "1").any(axis=1)]
 
 
